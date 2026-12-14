@@ -9,6 +9,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <android-base/strings.h>
 #include <unistd.h>
 
@@ -63,11 +64,11 @@ int Lights::readInt(const std::string& path, int fallback) {
     if (!android::base::ReadFileToString(path, &content)) {
         return fallback;
     }
-    try {
-        return std::stoi(android::base::Trim(content));
-    } catch (...) {
+    int value = fallback;
+    if (!android::base::ParseInt(android::base::Trim(content), &value)) {
         return fallback;
     }
+    return value;
 }
 
 void Lights::setBacklight(const HwLightState& state) {
