@@ -34,3 +34,11 @@ cc_library_shared {
         "-Werror",
     ],
 }
+
+prebuilt_etc {
+    name: "privapp_whitelist_com.sharp.aquosparts",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp-permissions-aquosparts.xml",
+    filename_from_src: true,
+}
