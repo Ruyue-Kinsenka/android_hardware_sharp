@@ -52,7 +52,7 @@ uint32_t Lights::rgbToBrightness(const HwLightState& state) {
 }
 
 bool Lights::writeStr(const std::string& path, const std::string& val) {
-    if (!android::base::WriteStringToFile(val, path)) {
+    if (!::android::base::WriteStringToFile(val, path)) {
         PLOG(WARNING) << "Failed writing '" << val << "' to " << path;
         return false;
     }
@@ -61,11 +61,11 @@ bool Lights::writeStr(const std::string& path, const std::string& val) {
 
 int Lights::readInt(const std::string& path, int fallback) {
     std::string content;
-    if (!android::base::ReadFileToString(path, &content)) {
+    if (!::android::base::ReadFileToString(path, &content)) {
         return fallback;
     }
     int value = fallback;
-    if (!android::base::ParseInt(android::base::Trim(content), &value)) {
+    if (!::android::base::ParseInt(::android::base::Trim(content), &value)) {
         return fallback;
     }
     return value;
